@@ -14,17 +14,24 @@ class Settings(BaseSettings):
     # Email / quota
     EMAIL_QUOTA_PER_DAY: int = 1000
 
-    # Provider selection (used in Task 2+)
+    # Provider selection
     PROVIDER_PRIMARY: str | None = None   # e.g. "mailgun" or "sendgrid"
     PROVIDER_SECONDARY: str | None = None
 
-    # Mailgun (Task 2+)
+    # Mailgun
     MAILGUN_API_KEY: str | None = None
     MAILGUN_DOMAIN: str | None = None
     MAILGUN_BASE_URL: str = "https://api.mailgun.net/v3"
 
-    # SendGrid (Task 2+)
+    # SendGrid
     SENDGRID_API_KEY: str | None = None
+
+    # Dummy Provider
+    DEV_USE_DUMMY_PROVIDER: bool = False
+
+    # in Settings class
+    SEED_ADMIN_USERNAME: str | None = None
+    SEED_ADMIN_PASSWORD: str | None = None
 
 @lru_cache
 def get_settings() -> Settings:
